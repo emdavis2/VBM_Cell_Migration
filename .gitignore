@@ -1,0 +1,11 @@
+# Ignore image files
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.gif
+*.bmp
+*.svg
+
+figures/
