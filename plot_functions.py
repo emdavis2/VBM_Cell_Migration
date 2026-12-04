@@ -41,6 +41,8 @@ def plot_centroid(Y,N,save_path):
 def plot_centroid_manycells(data_sim,N,save_path):
     for df in data_sim:
         plt.plot(df['x'],df['y'])
+    plt.xlim(-1000,1000)
+    plt.ylim(-1000,1000)
     plt.xlabel(r'x position [mu m]')
     plt.ylabel(r'y position [mu m]')
     plt.title('centroid position of cell over time')
@@ -212,26 +214,28 @@ def make_shape_motion_boxplots(data_sim, save_path):
     sns.boxplot(data=DT)
     plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
     plt.ylabel('D/T')
+    plt.ylim(0,1)
     plt.savefig(save_path+'/DT_boxplot.png')
     plt.clf()
 
     sns.boxplot(data=np.array(speed)/5) #because sampling rate is every 5 minutes
     plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
     plt.ylabel(r'Speed $\mu m$/min')
+    plt.ylim(0,6)
     plt.savefig(save_path+'/Speed_boxplot.png')
     plt.clf()
 
-    sns.boxplot(data=np.array(area))
-    plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
-    plt.ylabel(r'Area $\mu m$^2') 
-    plt.savefig(save_path+'/Area_boxplot.png')
-    plt.clf()
+    # sns.boxplot(data=np.array(area))
+    # plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
+    # plt.ylabel(r'Area $\mu m$^2') 
+    # plt.savefig(save_path+'/Area_boxplot.png')
+    # plt.clf()
 
-    sns.boxplot(data=np.array(solidity))
-    plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
-    plt.ylabel('Solidity')
-    plt.savefig(save_path+'/Solidity_boxplot.png')
-    plt.clf()
+    # sns.boxplot(data=np.array(solidity))
+    # plt.xlabel('From model with {} cells simulated'.format(len(data_sim)))
+    # plt.ylabel('Solidity')
+    # plt.savefig(save_path+'/Solidity_boxplot.png')
+    # plt.clf()
 
 ###################################################################################################################################################
 
