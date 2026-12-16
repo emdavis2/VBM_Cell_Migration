@@ -466,16 +466,32 @@ def UpdateVertices(y_val,force_arr,unstuck_ind,N,l0,A_0,dt,lamb=80,Kc=80,nu_w=5,
   t_mag = np.sqrt(np.array(tx)**2 + np.array(ty)**2)
   Fx = np.sum(np.array(t_mag) * np.cos(normal_dir))
   Fy = np.sum(np.array(t_mag) * np.sin(normal_dir))
-  bias_ang = math.atan2(Fy,Fx)
+  resultant = np.sqrt(Fx**2 + Fy**2)
+  total_tension = np.sum(t_mag)
+  if resultant > 1e-10 * total_tension:
+      bias_ang = math.atan2(Fy, Fx) % (2*np.pi)
+  else:
+      bias_ang = w
+  # bias_ang = math.atan2(Fy,Fx)%(2*np.pi)
   x_w = np.cos(w)
   y_w = np.sin(w)
   x_ba = np.cos(bias_ang)
   y_ba = np.sin(bias_ang)
-  ang_diff = np.arccos(((x_w*x_ba) + (y_w*y_ba))/(np.sqrt(x_ba**2 + y_ba**2) * np.sqrt(x_w**2 + y_w**2)))
-  ang_dir = np.sign(x_w*y_ba - y_w*x_ba)
+  # ang_diff = np.arccos(((x_w*x_ba) + (y_w*y_ba))/(np.sqrt(x_ba**2 + y_ba**2) * np.sqrt(x_w**2 + y_w**2)))
+  # ang_dir = np.sign(x_w*y_ba - y_w*x_ba)
   # E_base = 100 #nN - basal insignificant tension
-  F_a = 2*np.abs(np.sum((np.array(E_vertex)*np.array(normal_dir)))/N)/np.average(E_vertex) #np.max(E_vertex)/E_base
-  rxn_w = ang_dir*(1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt)))
+  ang_diff = math.atan2(math.sin(bias_ang - w), math.cos(bias_ang - w))
+  # F_a = 2*np.abs(np.sum((np.array(E_vertex)*np.array(normal_dir)))/N)/np.average(E_vertex) #np.max(E_vertex)/E_base
+  # F_a = 50*np.sqrt(Fx**2 + Fy**2) / np.sum(t_mag)
+  E = np.array(E_vertex)
+  normal_dir = np.array(normal_dir)
+
+  Fx_a = np.sum(E * np.cos(normal_dir))
+  Fy_a = np.sum(E * np.sin(normal_dir))
+  F_a = np.sqrt(Fx_a**2 + Fy_a**2)/np.average(E)
+
+  # F_a = np.hypot(Fx, Fy) / np.sum(E)
+  rxn_w = (1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt))) #ang_dir*(1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt)))
 
   #ODEs
   dy = [rxn_x, rxn_y, [rxn_w]]

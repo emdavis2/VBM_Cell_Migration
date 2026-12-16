@@ -106,6 +106,12 @@ for cell in range(num_cells):
 #Plot cell centroid position over time and cell shape at beginning and end of simulation
 plot_centroid_manycells(data_sim, N, save_path)
 
+#Plot histogram of dx for all cells over all time steps
+plot_hist_manycells(data_sim,'dx',save_path)
+plot_hist_manycells(data_sim,'dy',save_path)
+plot_hist_manycells(data_sim,'vx',save_path)
+plot_hist_manycells(data_sim,'vy',save_path)
+
 #Plot velocity acf
 plot_vel_acf_manycells(data_sim,save_path)
 

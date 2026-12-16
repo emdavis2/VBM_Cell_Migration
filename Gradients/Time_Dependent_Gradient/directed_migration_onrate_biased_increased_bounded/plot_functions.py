@@ -49,6 +49,26 @@ def plot_centroid_manycells(data_sim,N,save_path):
 
 ###################################################################################################################################################
 
+#function that plots a histogram of a specified variable
+#Inputs:
+# data_sim => list of dataframes that contains x, y coordinates of cell centroid as well shape and motion metrics for each track (type: list of pandas dataframes)
+# var => variable to plot that is a column within each df in data_sim (type: string)
+# save_path => path to folder where plot will be saved to (type: string)
+#Output:
+# plot of centroid position saved as png to directory specified in save_path variable
+def plot_hist_manycells(data_sim,var,save_path):
+    all_var = []
+    for df in data_sim:
+        all_var.append(df[var].values)
+    all_var = np.concatenate(all_var)
+    plt.hist(all_var,bins='auto')
+    plt.xlabel(r'{}'.format(var))
+    plt.ylabel(r'count')
+    plt.savefig(save_path+'/hist_{}_manycells.png'.format(var))
+    plt.clf()
+
+###################################################################################################################################################
+
 #function that plots smoothed centroid position of the cell over time - right now it smooths so data is sampled equivalent to every 5 minutes to match data 
 #Inputs:
 # Y => x and y positions for each vertex for each time point with (type: list of ndarrays of floats; list is shape=(len(T),N) and arrays are len=N*2)
