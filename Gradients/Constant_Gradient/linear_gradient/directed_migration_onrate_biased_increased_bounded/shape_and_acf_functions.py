@@ -92,6 +92,11 @@ def make_shape_motion_df(Y, dt, N):
     x_centroid_smooth = centroid_x[::int(5/dt)]
     y_centroid_smooth = centroid_y[::int(5/dt)]
 
+    dx = np.array( x_centroid_smooth[0:-1])-np.array( x_centroid_smooth[1:])
+    dx = np.append(dx, np.nan)
+    dy = np.array(y_centroid_smooth[0:-1])-np.array(y_centroid_smooth[1:])
+    dy = np.append(dy, np.nan)
+
     stepsize = np.sqrt((np.array(x_centroid_smooth[0:-1])-np.array(x_centroid_smooth[1:]))**2 +(np.array(y_centroid_smooth[0:-1])-np.array(y_centroid_smooth[1:]))**2)
     r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
     net_disp = abs(r[-1] - r[0])
@@ -106,7 +111,7 @@ def make_shape_motion_df(Y, dt, N):
     y_vel = calc_vel(y_centroid_smooth)
     vel = np.sqrt(x_vel**2 + y_vel**2)
 
-    onewalker = {'x': x_centroid_smooth, 'y': y_centroid_smooth, 'vx': x_vel, 'vy': y_vel, 'v': vel, 'DoverT': net_disp/np.sum(stepsize), 'Speed': speed, 'Solidity': solidity, 'Area': area}
+    onewalker = {'x': x_centroid_smooth, 'y': y_centroid_smooth, 'dx': dx, 'dy': dy, 'vx': x_vel, 'vy': y_vel, 'v': vel, 'DoverT': net_disp/np.sum(stepsize), 'Speed': speed, 'Solidity': solidity, 'Area': area}
     onewalker_df = pd.DataFrame(data=onewalker)
 
     return onewalker_df
