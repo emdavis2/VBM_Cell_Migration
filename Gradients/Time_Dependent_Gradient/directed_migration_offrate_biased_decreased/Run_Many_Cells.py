@@ -71,7 +71,7 @@ param_vals.writelines(file_lines)
 param_vals.close() 
 
 #number of cells in simulation
-num_cells = 5
+num_cells = 10
 #Where data is stored from all individual cells in sim
 data_sim = []
 for cell in range(num_cells):
@@ -83,11 +83,11 @@ for cell in range(num_cells):
     y0 = [x, y, [w0]]
     y0 = list(chain.from_iterable(y0))
 
-    grad1 = lambda x_pos: lin_grad(x_pos, grad_mag=1/2, yint=0)
+    grad1 = lambda x_pos: sig_grad(x_pos, k=0.05, L=80, x0=60)
 
     T1, Y1, Norm_Dir, X_Norm_Comp, Y_Norm_Comp, force_ind1, remove_p_events, add_p_events, tension, num_nn, kon_rates, koff_rates, bias_ang_true, tension_x, tension_y, all_unstuck_ind = EulerSolver(UpdateVertices, 0, T_tot, dt, y0, force_on_ind0, magnitude, N, l0, A_0, params, grad1)
 
-    grad2 = lambda x_pos: lin_grad(x_pos, grad_mag=-1/2, yint=500)
+    grad2 = lambda x_pos: sig_grad(x_pos, k=-0.05, L=80, x0=60)
     y1 = Y1[-1]
 
 

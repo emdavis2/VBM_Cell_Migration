@@ -41,12 +41,32 @@ def plot_centroid(Y,N,save_path):
 def plot_centroid_manycells(data_sim,N,save_path):
     for df in data_sim:
         plt.plot(df['x'],df['y'])
-    plt.xlim(-1000,1000)
-    plt.ylim(-1000,1000)
+    # plt.xlim(-1000,1000)
+    # plt.ylim(-1000,1000)
     plt.xlabel(r'x position [mu m]')
     plt.ylabel(r'y position [mu m]')
     plt.title('centroid position of cell over time')
     plt.savefig(save_path+'/centroid_pos_manycells.png')
+    plt.clf()
+
+###################################################################################################################################################
+
+#function that plots a histogram of a specified variable
+#Inputs:
+# data_sim => list of dataframes that contains x, y coordinates of cell centroid as well shape and motion metrics for each track (type: list of pandas dataframes)
+# var => variable to plot that is a column within each df in data_sim (type: string)
+# save_path => path to folder where plot will be saved to (type: string)
+#Output:
+# plot of centroid position saved as png to directory specified in save_path variable
+def plot_hist_manycells(data_sim,var,save_path):
+    all_var = []
+    for df in data_sim:
+        all_var.append(df[var].values)
+    all_var = np.concatenate(all_var)
+    plt.hist(all_var,bins='auto')
+    plt.xlabel(r'{}'.format(var))
+    plt.ylabel(r'count')
+    plt.savefig(save_path+'/hist_{}_manycells.png'.format(var))
     plt.clf()
 
 ###################################################################################################################################################
@@ -92,6 +112,12 @@ def plot_cellshape(Y,ti,N,save_path):
     x_ti, y_ti = getCoordToPlot(x_ti, y_ti, N)
 
     plt.plot(x_ti, y_ti)
+
+    labels = np.arange(0,N)
+
+    for i, label in enumerate(labels):
+        plt.annotate(label, (x_ti[i], y_ti[i]), xytext=(5, 5),textcoords='offset points')
+
     plt.xlabel(r'x position [mu m]')
     plt.ylabel(r'y position [mu m]')
     plt.savefig(save_path+'/cellshape_t{}.png'.format(ti))

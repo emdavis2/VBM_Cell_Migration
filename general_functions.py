@@ -24,6 +24,9 @@ def get_norm_angle(a, b, x, y, poly):
   # add up x components and y components from the two vectors to find resultant components
   x_norm_comp = (ax_norm + bx_norm)
   y_norm_comp = (ay_norm + by_norm)
+  norm_mag = np.sqrt(x_norm_comp**2 + y_norm_comp**2)
+  x_norm_comp /= norm_mag
+  y_norm_comp /= norm_mag
   # specify a point where the resultant vector is pointing to
   point = Point(x+x_norm_comp, y+y_norm_comp)
   # check if that point is inside or outside the shape (cell)

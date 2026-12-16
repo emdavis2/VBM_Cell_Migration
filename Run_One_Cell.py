@@ -91,7 +91,7 @@ plot_cellshape(Y, T_tot+1, N, save_path)
 
 #Make movie of cell progressing over time
 #make_movie(Y, T_tot, dt, N, -500, 500, save_path)
-make_movie_polang(Y, T_tot, dt, N, -500, 500, save_path)
+# make_movie_polang(Y, T_tot, dt, N, -500, 500, save_path)
 
 #Plot velocity acf
 plot_vel_acf_onecell(onecell_df['vx'],onecell_df['vy'],save_path)

@@ -70,9 +70,11 @@ param_vals.writelines(file_lines)
 param_vals.close() 
 
 #number of cells in simulation
-num_cells = 50 
+num_cells = 20 
 #Where data is stored from all individual cells in sim
 data_sim = []
+all_omega = []
+all_bias_ang_true = []
 for cell in range(num_cells):
     
     #set initial conditions for vertex coordinates
@@ -89,13 +91,40 @@ for cell in range(num_cells):
 
     data_sim.append(onecell_df)
 
+    omega_cell = []
+    for i in range(len(Y)):
+        omega_cell.append(Y[i][-1])
+
+    all_omega.append(omega_cell)
+    all_bias_ang_true.append(bias_ang_true)
+
 
 
 #Plot cell centroid position over time and cell shape at beginning and end of simulation
 plot_centroid_manycells(data_sim, N, save_path)
+
+#Plot histogram of dx for all cells over all time steps
+plot_hist_manycells(data_sim,'dx',save_path)
+plot_hist_manycells(data_sim,'dy',save_path)
+plot_hist_manycells(data_sim,'vx',save_path)
+plot_hist_manycells(data_sim,'vy',save_path)
 
 #Plot velocity acf
 plot_vel_acf_manycells(data_sim,save_path)
 
 #Plot boxplots for shape and motion metrics
 make_shape_motion_boxplots(data_sim, save_path)
+
+#plot omega angle of all cells over time
+plt.hist(np.concatenate(all_omega),bins='auto')
+plt.xlabel('omega (radians)')
+plt.ylabel('count')
+plt.savefig(save_path+'/hist_omega_manycells.png')
+plt.clf()
+
+#plot true bias angle of all cells over time
+plt.hist(np.concatenate(all_bias_ang_true),bins='auto')
+plt.xlabel('true bias angle (radians)')
+plt.ylabel('count')
+plt.savefig(save_path+'/hist_truebiasang_manycells.png')
+plt.clf()
