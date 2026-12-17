@@ -162,9 +162,11 @@ def find_friction_vertex(unstuck_ind, pol_ang, x, y, N, dt, k_restick = 20, fric
     vertex_loc = total_dist[i]
     nu_v = friction_star+(friction_max*np.exp(-1*(((vertex_loc-spatial_loc_w)/sigma_friction)**2)))
     if nu_v>friction_star and dist_c>max_dist:
+          nu_vertex[i] = min_fric
+          unstuck_ind.add(i)
+    elif i in unstuck_ind:
       nu_vertex[i] = min_fric
-      unstuck_ind.add(i)
-    elif i not in unstuck_ind:
+    else:
       nu_vertex[i] = nu_v
 
   return nu_vertex, unstuck_ind
@@ -456,8 +458,8 @@ def UpdateVertices(y_val,force_arr,unstuck_ind,N,l0,A_0,dt,lamb=80,Kc=80,nu_w=5,
   rxn_y = []
   for i in range(N):
     nu = nu_vertex[i]
-    rxn_x.append((1/nu)*((E[i-1]*np.cos(dir_for_oppl[i])) + (E[i]*np.cos(dir_for_l[i])) + ((p/N) + force_arr[i])*np.cos(normal_dir[i])) + 5*np.random.normal(scale=np.sqrt(dt)))
-    rxn_y.append((1/nu)*((E[i-1]*np.sin(dir_for_oppl[i])) + (E[i]*np.sin(dir_for_l[i])) + ((p/N) + force_arr[i])*np.sin(normal_dir[i])) + 5*np.random.normal(scale=np.sqrt(dt)))
+    rxn_x.append((1/nu)*((E[i-1]*np.cos(dir_for_oppl[i])) + (E[i]*np.cos(dir_for_l[i])) + ((p/N) + force_arr[i])*np.cos(normal_dir[i])))
+    rxn_y.append((1/nu)*((E[i-1]*np.sin(dir_for_oppl[i])) + (E[i]*np.sin(dir_for_l[i])) + ((p/N) + force_arr[i])*np.sin(normal_dir[i])))
     
   # num_nearest_neighbors = calc_num_neighbors_protruding_all_vertices(force_on_ind,N)
   # bias_ang_ind = np.argmax(E_vertex)
@@ -490,7 +492,7 @@ def UpdateVertices(y_val,force_arr,unstuck_ind,N,l0,A_0,dt,lamb=80,Kc=80,nu_w=5,
   F_a = np.sqrt(Fx_a**2 + Fy_a**2)/np.average(E)
 
   # F_a = np.hypot(Fx, Fy) / np.sum(E)
-  rxn_w = (1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt))) #ang_dir*(1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt)))
+  rxn_w = (1/nu_w)*(F_a*ang_diff) #ang_dir*(1/nu_w)*(F_a*ang_diff + np.random.normal(scale=np.sqrt(dt)))
 
   #ODEs
   dy = [rxn_x, rxn_y, [rxn_w]]
@@ -583,6 +585,10 @@ def EulerSolver(func, t_start, t_end, dt, y0, force_on_ind0, magnitude, N, l0, A
       # force_arr[(force_on_ind-1)%N] = magnitude/2
     m, normal_dir, x_normal_comp, y_normal_comp, E_vertex, bias_ang, tx, ty, unstuck_ind = func(y_prev, force_arr, unstuck_ind, N, l0, A_0, dt, nu_w=nuw, nu_star=nustar, nu_max=numax, nu_sigma=nusigma, max_dist=maxdist, min_fric=minfric)
     y_curr = y_prev + dt*m
+    # Brownian noise for x and y positions
+    y_curr[:2*N] += np.sqrt(dt) * np.random.normal(size=2*N)
+    # Brownian noise for polarity angle
+    y_curr[-1] += np.sqrt(dt) * np.random.normal()
     t_curr = t_prev + dt
     Y.append(y_curr)
     T.append(t_curr)
