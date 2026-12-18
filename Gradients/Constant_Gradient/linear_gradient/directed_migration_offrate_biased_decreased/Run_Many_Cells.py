@@ -70,7 +70,7 @@ param_vals.writelines(file_lines)
 param_vals.close() 
 
 #number of cells in simulation
-num_cells = 20 
+num_cells = 10 
 #Where data is stored from all individual cells in sim
 data_sim = []
 all_omega = []

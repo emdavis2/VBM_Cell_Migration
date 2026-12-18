@@ -558,9 +558,9 @@ def EulerSolver(func, t_start, t_end, dt, y0, force_on_ind0, magnitude, N, l0, A
     m, normal_dir, x_normal_comp, y_normal_comp, E_vertex, bias_ang, tx, ty, unstuck_ind = func(y_prev, force_arr, unstuck_ind, N, l0, A_0, dt, nu_w=nuw, nu_star=nustar, nu_max=numax, nu_sigma=nusigma, max_dist=maxdist, min_fric=minfric)
     y_curr = y_prev + dt*m
     # Brownian noise for x and y positions
-    y_curr[:2*N] += np.sqrt(dt) * np.random.normal(size=2*N)
+    y_curr[:2*N] += .05*np.sqrt(dt) * np.random.normal(size=2*N)
     # Brownian noise for polarity angle
-    y_curr[-1] += np.sqrt(dt) * np.random.normal()
+    y_curr[-1] += (1/nuw)*np.sqrt(dt) * np.random.normal()
     t_curr = t_prev + dt
     y_curr[-1] = y_curr[-1]%(2*np.pi) # bound omega between 0 and 2pi
     Y.append(y_curr)
