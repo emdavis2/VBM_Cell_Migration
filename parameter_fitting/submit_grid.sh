@@ -13,7 +13,4 @@
 #SBATCH --output=logs/%A_%a.out
 #SBATCH --error=logs/%A_%a.err
 
-# Activate Python environment here
-conda activate vbm_model
-
 python run_one_combo.py
