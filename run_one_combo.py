@@ -2,6 +2,7 @@ import numpy as np
 import os
 import csv
 import pickle
+import sys
 from itertools import chain
 from shapely.geometry import Polygon, Point
 
@@ -9,6 +10,10 @@ from general_functions import *
 from pol_dir_VBM_func import *
 from plot_functions import *
 from shape_and_acf_functions import *
+
+# Add parent directory to Python's module search path
+parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, parent_dir)
 
 # Get SLURM array task ID
 combo_id = int(os.environ["SLURM_ARRAY_TASK_ID"])

@@ -13,8 +13,7 @@
 #SBATCH --output=logs/%A_%a.out
 #SBATCH --error=logs/%A_%a.err
 
-# Activate your Python environment here
-# For example:
-# source activate shape_motion_analysis
+# Activate Python environment here
+conda activate vbm_model
 
 python run_one_combo.py
