@@ -16,7 +16,8 @@ from plot_functions import *
 from shape_and_acf_functions import *
 
 # Get SLURM array task ID
-combo_id = int(os.environ["SLURM_ARRAY_TASK_ID"])
+# combo_id = int(os.environ["SLURM_ARRAY_TASK_ID"])
+combo_id = int(os.environ.get("SLURM_ARRAY_TASK_ID", 0))
 
 # Read parameter combinations
 with open("parameter_grid.csv", "r") as f:
