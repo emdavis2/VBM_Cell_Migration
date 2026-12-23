@@ -10,7 +10,12 @@
 
 #SBATCH --array=0-242%50
 
-#SBATCH --output=logs/%A_%a.out
-#SBATCH --error=logs/%A_%a.err
+#SBATCH --output=logs/combo_%a.out
+#SBATCH --error=logs/combo_%a.err
+
+set -e
+
+# Start in the directory where you submitted the job
+cd "$SLURM_SUBMIT_DIR"
 
 python run_one_combo.py
