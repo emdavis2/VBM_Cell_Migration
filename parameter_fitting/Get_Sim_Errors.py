@@ -97,7 +97,7 @@ for file in sim_files:
     sim_speed_dist = []
     sim_dovert_dist = []
     for df in sim_dfs:
-        sim_speed_dist.append(df['speed'].iloc[0])
+        sim_speed_dist.append(df['Speed'].iloc[0])
         sim_dovert_dist.append(df['DoverT'].iloc[0])
 
     sim_vacf = calc_vel_acf_manycells(sim_dfs)
