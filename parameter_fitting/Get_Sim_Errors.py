@@ -50,13 +50,25 @@ def calc_objective_func(sim_speed, sim_DT, sim_vacf, exp_speed, exp_DT, exp_vacf
 with open('exp_data/wt_exp_results.pkl', 'rb') as f:
     exp_wt_dfs = pickle.load(f)
 
-exp_speed_dist = []
-exp_dovert_dist = []
+exp_speed_dist_wt = []
+exp_dovert_dist_wt = []
 for df in exp_wt_dfs:
-    exp_speed_dist.append(df['speed'].iloc[0])
-    exp_dovert_dist.append(df['DoverT'].iloc[0])
+    exp_speed_dist_wt.append(df['speed'].iloc[0])
+    exp_dovert_dist_wt.append(df['DoverT'].iloc[0])
 
-exp_vacf = calc_vel_acf_manycells(exp_wt_dfs)
+exp_vacf_wt = calc_vel_acf_manycells(exp_wt_dfs)
+
+#load in experimental data
+with open('exp_data/arpc2ko_exp_results.pkl', 'rb') as f:
+    exp_arpc2ko_dfs = pickle.load(f)
+
+exp_speed_dist_arpc2ko = []
+exp_dovert_dist_arpc2ko = []
+for df in exp_arpc2ko_dfs:
+    exp_speed_dist_arpc2ko.append(df['speed'].iloc[0])
+    exp_dovert_dist_arpc2ko.append(df['DoverT'].iloc[0])
+
+exp_vacf_arpc2ko = calc_vel_acf_manycells(exp_arpc2ko_dfs)
 
 #get errors for each sim
 sim_dir = 'simulation_outputs'
@@ -65,7 +77,8 @@ sim_files = sorted(
     if f.endswith('.pkl')
 )
 
-results = []
+results_wt = []
+results_arpc2ko = []
 
 for file in sim_files:
     # Extract combination ID from filename
@@ -83,22 +96,33 @@ for file in sim_files:
     sim_vacf = calc_vel_acf_manycells(sim_dfs)
 
     #Calculate errors
-    E_s, E_DT, E_vacf, E_total = calc_objective_func(sim_speed_dist, sim_dovert_dist, sim_vacf, exp_speed_dist, exp_dovert_dist, exp_vacf)
+    E_s_wt, E_DT_wt, E_vacf_wt, E_total_wt = calc_objective_func(sim_speed_dist, sim_dovert_dist, sim_vacf, exp_speed_dist_wt, exp_dovert_dist_wt, exp_vacf_wt)
+    E_s_arpc2ko, E_DT_arpc2ko, E_vacf_arpc2ko, E_total_arpc2ko = calc_objective_func(sim_speed_dist, sim_dovert_dist, sim_vacf, exp_speed_dist_arpc2ko, exp_dovert_dist_arpc2ko, exp_vacf_arpc2ko)
 
     # Store results
-    results.append({
+    results_wt.append({
         'combo_id': combo_id,
-        'E_speed': E_s,
-        'E_DoverT': E_DT,
-        'E_vacf': E_vacf,
-        'E_total': E_total
+        'E_speed': E_s_wt,
+        'E_DoverT': E_DT_wt,
+        'E_vacf': E_vacf_wt,
+        'E_total': E_total_wt
     })
 
+    results_arpc2ko.append({
+            'combo_id': combo_id,
+            'E_speed': E_s_arpc2ko,
+            'E_DoverT': E_DT_arpc2ko,
+            'E_vacf': E_vacf_arpc2ko,
+            'E_total': E_total_arpc2ko
+        })
+
     # Convert results to dataframe
-    results_df = pd.DataFrame(results)
+    results_df_wt = pd.DataFrame(results_wt)
+    results_df_arpc2ko = pd.DataFrame(results_arpc2ko)
 
     # Rank simulations by total error
-    results_df = results_df.sort_values('E_total').reset_index(drop=True)
+    results_df_wt = results_df_wt.sort_values('E_total').reset_index(drop=True)
+    results_df_arpc2ko = results_df_arpc2ko.sort_values('E_total').reset_index(drop=True)
 
 
     parameter_df = pd.read_csv('parameter_grid.csv')
@@ -107,10 +131,16 @@ for file in sim_files:
         0, 'combo_id', np.arange(len(parameter_df))
     )
 
-    results_df = results_df.merge(
+    results_df_wt = results_df_wt.merge(
         parameter_df,
         on='combo_id'
     )
 
+    results_df_arpc2ko = results_df_arpc2ko.merge(
+            parameter_df,
+            on='combo_id'
+        )
+
     # Save results
-    results_df.to_csv('objective_scores.csv', index=False)
+    results_df_wt.to_csv('objective_scores_wt.csv', index=False)
+    results_df_arpc2ko.to_csv('objective_scores_arpc2ko.csv', index=False)
