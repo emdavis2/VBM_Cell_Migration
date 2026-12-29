@@ -70,7 +70,7 @@ def combine_data(tracksgeo_dict):
             r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
             net_disp = abs(r[-1] - r[0])
 
-            speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
+            speed = np.sum(stepsize)/(1)/((len(x_centroid_smooth)-1)*step*dt)
             DoverT = net_disp/np.sum(stepsize)
 
             limit = len(turning_angles)
@@ -122,7 +122,7 @@ def combine_data(tracksgeo_dict):
             r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
             net_disp = abs(r[-1] - r[0])
 
-            speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
+            speed = np.sum(stepsize)/(1)/((len(x_centroid_smooth)-1)*step*dt)
             DoverT = net_disp/np.sum(stepsize)
     
             limit = len(turning_angles)
