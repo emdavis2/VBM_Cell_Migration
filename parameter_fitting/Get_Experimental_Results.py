@@ -63,8 +63,19 @@ def combine_data(tracksgeo_dict):
                 ang_dir = 1 #np.sign(x_vec[ind]*y_vec[ind+1] - y_vec[ind]*x_vec[ind+1])
                 turning_angles.append(ang_dir*ang_between_2vec(x_vec[ind], y_vec[ind], x_vec[ind+1], y_vec[ind+1]))
                 
-    
+
+            x_centroid_smooth = df['approximate-medoidx'].dropna()[::step]*pixel_size
+            y_centroid_smooth = df['approximate-medoidy'].dropna()[::step]*pixel_size
+            stepsize = np.sqrt((np.array(x_centroid_smooth[0:-1])-np.array(x_centroid_smooth[1:]))**2 +(np.array(y_centroid_smooth[0:-1])-np.array(y_centroid_smooth[1:]))**2)
+            r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
+            net_disp = abs(r[-1] - r[0])
+
+            speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
+            DoverT = net_disp/np.sum(stepsize)
+
             limit = len(turning_angles)
+            new_df['speed'] = [speed]*limit
+            new_df['DoverT'] = [DoverT]*limit
             new_df['type'] = ['ARPC2KO']*limit
             new_df['step_length'] = np.sqrt(dx**2 + dy**2).flatten()[:limit]
             new_df['change_steplength'] = np.concatenate(([0],np.diff(new_df['step_length'])))[:limit]
@@ -105,9 +116,18 @@ def combine_data(tracksgeo_dict):
                 ang_dir = 1 #np.sign(x_vec[ind]*y_vec[ind+1] - y_vec[ind]*x_vec[ind+1])
                 turning_angles.append(ang_dir*ang_between_2vec(x_vec[ind], y_vec[ind], x_vec[ind+1], y_vec[ind+1]))
             
-        
+            x_centroid_smooth = df['approximate-medoidx'].dropna()[::step]*pixel_size
+            y_centroid_smooth = df['approximate-medoidy'].dropna()[::step]*pixel_size
+            stepsize = np.sqrt((np.array(x_centroid_smooth[0:-1])-np.array(x_centroid_smooth[1:]))**2 +(np.array(y_centroid_smooth[0:-1])-np.array(y_centroid_smooth[1:]))**2)
+            r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
+            net_disp = abs(r[-1] - r[0])
+
+            speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
+            DoverT = net_disp/np.sum(stepsize)
     
             limit = len(turning_angles)
+            new_df['speed'] = [speed]*limit
+            new_df['DoverT'] = [DoverT]*limit
             new_df['type'] = ['WT']*limit
             new_df['step_length'] = np.sqrt(dx**2 + dy**2).flatten()[:limit]
             new_df['change_steplength'] = np.concatenate(([0],np.diff(new_df['step_length'])))[:limit]
