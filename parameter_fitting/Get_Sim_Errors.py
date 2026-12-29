@@ -25,7 +25,14 @@ def calc_vel_acf_manycells(data_dfs, min_track_length=30):
 
     poslagaverage /= len(data_dfs) #Nposlagtotal
 
-    std_err = np.std(all_ac,axis=0,ddof=1)/np.sqrt(np.shape(all_ac)[0])
+    all_ac_array = np.full((len(all_ac), 30000), np.nan)
+
+    for i, ac in enumerate(all_ac):
+        all_ac_array[i, :len(ac)] = ac
+
+    std_err = np.nanstd(all_ac_array, axis=0, ddof=1) / np.sqrt(
+        np.sum(~np.isnan(all_ac_array), axis=0)
+    )
 
     vacf = poslagaverage[0:min_track_length-4]
 
