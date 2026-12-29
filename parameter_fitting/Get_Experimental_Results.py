@@ -93,6 +93,8 @@ def combine_data(tracksgeo_dict):
             new_df['turning_angle'] = turning_angles[:limit]
             new_df['dx_smooth'] = tracksgeo_dict[name]['dx_smooth'].dropna().array[:limit]
             new_df['dy_smooth'] = tracksgeo_dict[name]['dy_smooth'].dropna().array[:limit]
+            new_df['vx'] = tracksgeo_dict[name]['vx'].dropna().array[:limit]
+            new_df['vy'] = tracksgeo_dict[name]['vy'].dropna().array[:limit]
             new_df['velsmooth_ang'] = np.arctan2(tracksgeo_dict[name]['dy_smooth'].dropna().array,tracksgeo_dict[name]['dx_smooth'].dropna().array)[:limit]
             new_df['experiment'] = tracksgeo_dict[name]['experiment'].dropna().array[:limit]
             new_df['date'] = [int(tracksgeo_dict[name]['experiment'][0].split('_')[0])]*limit
@@ -145,6 +147,8 @@ def combine_data(tracksgeo_dict):
             new_df['turning_angle'] = turning_angles[:limit]
             new_df['dx_smooth'] = tracksgeo_dict[name]['dx_smooth'].dropna().array[:limit]
             new_df['dy_smooth'] = tracksgeo_dict[name]['dy_smooth'].dropna().array[:limit]
+            new_df['vx'] = tracksgeo_dict[name]['vx'].dropna().array[:limit]
+            new_df['vy'] = tracksgeo_dict[name]['vy'].dropna().array[:limit]
             new_df['velsmooth_ang'] = np.arctan2(tracksgeo_dict[name]['dy_smooth'].dropna().array,tracksgeo_dict[name]['dx_smooth'].dropna().array)[:limit]
             new_df['experiment'] = tracksgeo_dict[name]['experiment'].dropna().array[:limit]
             new_df['date'] = [int(tracksgeo_dict[name]['experiment'][0].split('_')[0])]*limit
