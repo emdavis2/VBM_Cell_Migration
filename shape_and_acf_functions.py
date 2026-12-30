@@ -102,7 +102,7 @@ def make_shape_motion_df(Y, dt, N):
     r = np.sqrt(np.array(x_centroid_smooth)**2 + np.array(y_centroid_smooth)**2)
     net_disp = abs(r[-1] - r[0])
 
-    speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
+    speed = np.sum(stepsize)/(1)/(step*5*len(x_centroid_smooth)-1)
 
     solidity = calc_solidity(Y,dt,step,N)
 
