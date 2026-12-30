@@ -25,9 +25,9 @@ def calc_vel(pos):
 # N => number of vertices that represents cell (type: int)
 #Output:
 # solidity => solidity for cell at each time point (note: this finds solidity for smoothed coordinates) (type: list of floats with length=t_end/(5/dt)) 
-def calc_solidity(Y,dt,N):
+def calc_solidity(Y,dt,step,N):
   solidity = []
-  for points in Y[::int(5/dt)]:
+  for points in Y[::int(5*step/dt)]:
     x_points = points[0:N]
     y_points = points[N:N*2]
 
@@ -58,9 +58,9 @@ def calc_solidity(Y,dt,N):
 # N => number of vertices that represents cell (type: int)
 #Output:
 # area => area for cell at each time point (note: this finds area for smoothed coordinates) (type: list of floats with length=t_end/(5/dt)) 
-def calc_area(Y,dt,N):
+def calc_area(Y,dt,step,N):
   area = []
-  for points in Y[::int(5/dt)]:
+  for points in Y[::int(5*step/dt)]:
     x_points = points[0:N]
     y_points = points[N:N*2]
 
@@ -83,14 +83,15 @@ def calc_area(Y,dt,N):
 # onewalker_df => dataframe for one cell track that includes x and y coordinates of centroid (sampled every 5 min), x velocity, y velocity, and magnitude of velocity, D/T (net displacement over total distance traveled),
 #speed (total distance traveled/over time of sim), solidity, and area (type: pandas dataframe)
 def make_shape_motion_df(Y, dt, N):
+    step = 3
     centroid_x = []
     centroid_y = []
     for time_point in Y:
         centroid_x.append(np.sum(time_point[0:N])/N)
         centroid_y.append(np.sum(time_point[N:N*2])/N)
 
-    x_centroid_smooth = centroid_x[::int(5/dt)]
-    y_centroid_smooth = centroid_y[::int(5/dt)]
+    x_centroid_smooth = centroid_x[::int(5*step/dt)]
+    y_centroid_smooth = centroid_y[::int(5*step/dt)]
 
     dx = np.array( x_centroid_smooth[0:-1])-np.array( x_centroid_smooth[1:])
     dx = np.append(dx, np.nan)
@@ -103,9 +104,9 @@ def make_shape_motion_df(Y, dt, N):
 
     speed = np.sum(stepsize)/(1)/(len(x_centroid_smooth)-1)
 
-    solidity = calc_solidity(Y,dt,N)
+    solidity = calc_solidity(Y,dt,step,N)
 
-    area = calc_area(Y,dt,N)
+    area = calc_area(Y,dt,step,N)
 
     x_vel = calc_vel(x_centroid_smooth)
     y_vel = calc_vel(y_centroid_smooth)

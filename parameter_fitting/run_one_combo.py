@@ -61,7 +61,7 @@ xy = np.concatenate((np.reshape(x,(N,1)),np.reshape(y,(N,1))),axis=1)
 A_0 = Polygon(xy).area #resting area [um^2]# #initialize random state
 
 #Total sim time
-T_tot = 300 #[min]
+T_tot = 1400 #[min]
 #step size
 dt = .05 #[min]
 
