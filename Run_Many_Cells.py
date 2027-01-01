@@ -35,18 +35,18 @@ dt = .05 #[min]
 
 #set parameter values
 #on rate parameters
-kon_star = 0.1 #base on rate
+kon_star = 0.25 #base on rate
 t_max = 250 #max tension at vertex
 #off rate parameters
-koff_star = 0.05 #base off rate
-koff_max = 5 #scaling term for off rate
+koff_star = 0.1 #base off rate
+koff_max = 10 #scaling term for off rate
 sigma_off = 100 # variance in off rate distribution (spread of how vertices' rates are affected by internal polarity direction)
 #polarity bias friciton parameter
 nuw = 5 #friction coefficient for polarity bias direction (affects how fast polarity bias aligns)
 #vertex friction parameters
 nu_star = 1.67 #the minimum (base) friction coefficient of a vertex
 nu_max = 500 #scaling term for maximum value of friction coefficient
-nu_sigma = 20 #width term that determines how many vertices are affected by the internal cell orientation/polarity bias direction
+nu_sigma = 50 #width term that determines how many vertices are affected by the internal cell orientation/polarity bias direction
 max_dist = 60 #the distance a vertex must exceed from the center of the cell to become unstuck
 min_fric = 1.67 #the friction coefficient of unstuck vertices
 

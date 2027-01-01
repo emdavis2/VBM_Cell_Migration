@@ -127,10 +127,9 @@ for file in sim_files:
     results_df_wt = pd.DataFrame(results_wt)
     results_df_arpc2ko = pd.DataFrame(results_arpc2ko)
 
-    # Rank simulations by total error
-    results_df_wt = results_df_wt.sort_values('E_total').reset_index(drop=True)
-    results_df_arpc2ko = results_df_arpc2ko.sort_values('E_total').reset_index(drop=True)
-
+    # Add DT and Speed errors as column
+    results_df_wt['E_Speed_DT'] = results_df_wt['E_speed'] + results_df_wt['E_DoverT']
+    results_df_arpc2ko['E_Speed_DT'] = results_df_arpc2ko['E_speed'] + results_df_arpc2ko['E_DoverT']
 
     parameter_df = pd.read_csv('parameter_grid.csv')
 
@@ -148,6 +147,19 @@ for file in sim_files:
             on='combo_id'
         )
 
+    # Rank simulations by total error
+    results_df_wt_Etot = results_df_wt.sort_values('E_total').reset_index(drop=True)
+    results_df_arpc2ko_Etot = results_df_arpc2ko.sort_values('E_total').reset_index(drop=True)
+
+    # Rank simulations by total error
+    results_df_wt_E_speed_dt = results_df_wt.sort_values('E_Speed_DT').reset_index(drop=True)
+    results_df_arpc2ko_E_speed_dt = results_df_arpc2ko.sort_values('E_Speed_DT').reset_index(drop=True)
+
+
     # Save results
-    results_df_wt.to_csv('objective_scores_wt.csv', index=False)
-    results_df_arpc2ko.to_csv('objective_scores_arpc2ko.csv', index=False)
+    results_df_wt_Etot.to_csv('objective_scores_wt_Etot.csv', index=False)
+    results_df_arpc2ko_Etot.to_csv('objective_scores_arpc2ko_Etot.csv', index=False)
+
+    # Save results
+    results_df_wt_E_speed_dt.to_csv('objective_scores_wt_E_speed_dt.csv', index=False)
+    results_df_arpc2ko_E_speed_dt.to_csv('objective_scores_arpc2ko_E_speed_dt.csv', index=False)
